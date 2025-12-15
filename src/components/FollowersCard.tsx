@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Followers } from '../data/FollowersData';
 import { FollowerInfo } from '../pb/apiservice';
 import avt from '../img/avt.jpg';
 import { useSelector } from 'react-redux';
@@ -8,11 +7,11 @@ import { useEffect, useState } from 'react';
 
 const FollowersCard = ({ followers }: { followers: FollowerInfo[] }) => {
     const user = useSelector((state: any) => state.authReducer.authData);
-    const [followings, setFollowings] = useState<Number[]>([]);
+    const [followings, setFollowings] = useState<number[]>([]);
 
     useEffect(() => {
         getAllFollowing(Number(user?.id)).then((res) => {
-            setFollowings(res);
+            setFollowings(res.map((u: FollowerInfo) => u.id));
         });
     }, [user?.id]);
 
@@ -21,14 +20,14 @@ const FollowersCard = ({ followers }: { followers: FollowerInfo[] }) => {
             UnFollow(id, userId)
                 .then(() => {
                     getAllFollowing(Number(user?.id)).then((res) => {
-                        setFollowings(res);
+                        setFollowings(res.map((u: FollowerInfo) => u.id));
                     });
                 })
                 .catch((err) => console.log(err));
         } else {
             FollowUser(id, userId).then(() => {
                 getAllFollowing(Number(user?.id)).then((res) => {
-                    setFollowings(res);
+                    setFollowings(res.map((u: FollowerInfo) => u.id));
                 });
             });
         }

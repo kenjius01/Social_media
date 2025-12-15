@@ -7,14 +7,14 @@ import PostShare from '../../components/PostSide/PostShare';
 import ProfileCard from '../../components/ProfileCard';
 import ProfileLeft from '../../components/ProfileLeft/ProfileLeft';
 import RightSide from '../../components/RightSide/RightSide';
-import { Userinfo } from '../../pb/apiservice';
+import { FollowerInfo } from '../../pb/apiservice';
 
 const ProfilePage = () => {
     const router = useRouter();
     const user = useSelector((state: any) => state.authReducer.authData);
     const { id } = router.query;
     const [isYourPage, setIsYourPage] = useState(true);
-    const [followers, setFollowers] = useState<Userinfo[]>([]);
+    const [followers, setFollowers] = useState<FollowerInfo[]>([]);
 
     useEffect(() => {
         if (!user) {
