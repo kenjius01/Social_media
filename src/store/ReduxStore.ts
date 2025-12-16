@@ -8,8 +8,10 @@ import { reducers } from '../reducers';
 
 function saveToLocalStorage(store: any) {
     try {
-        const serializedStore = JSON.stringify(store);
-        window.localStorage.setItem('store', serializedStore);
+        if (typeof window !== 'undefined') {
+            const serializedStore = JSON.stringify(store);
+            window.localStorage.setItem('store', serializedStore);
+        }
     } catch (e) {
         console.log(e);
     }
@@ -17,9 +19,11 @@ function saveToLocalStorage(store: any) {
 
 function loadFromLocalStorage() {
     try {
-        const serializedStore =  window.localStorage.getItem('store');
-        if (serializedStore === null) return undefined;
-        return JSON.parse(serializedStore);
+        if (typeof window !== 'undefined') {
+            const serializedStore = window.localStorage.getItem('store');
+            if (serializedStore === null) return undefined;
+            return JSON.parse(serializedStore);
+        }
     } catch (e) {
         console.log(e);
         return undefined;
